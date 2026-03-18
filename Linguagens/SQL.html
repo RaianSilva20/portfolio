@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Habilidades em SQL | Raian Oliveira</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    :root {
+      --primary: #336791;
+      --secondary: #4ea1d3;
+      --dark: #0a0f1c;
+      --card-bg: rgba(20, 20, 40, 0.7);
+      --text: #e0e0e0;
+      --text-muted: #aaa;
+    }
+
+    body {
+      background: 
+        radial-gradient(ellipse at 20% 0%, rgba(51, 103, 145, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 100%, rgba(78, 161, 211, 0.15) 0%, transparent 50%),
+        linear-gradient(180deg, #0a0f1c 0%, #0d1529 50%, #0a0f1c 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: rgba(10, 15, 28, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .logo span {
+      color: var(--secondary);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px -10px rgba(78, 161, 211, 0.4);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    .page-title {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+
+    .page-title span {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 50px;
+      font-size: 18px;
+    }
+
+    .skill-card {
+      display: flex;
+      gap: 30px;
+      padding: 30px;
+      border-radius: 20px;
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.12);
+      margin-bottom: 30px;
+      transition: all 0.3s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(78, 161, 211, 0.4);
+      box-shadow: 0 20px 40px -10px rgba(78, 161, 211, 0.2);
+    }
+
+    .skill-icon {
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(51, 103, 145, 0.2), rgba(78, 161, 211, 0.2));
+      flex-shrink: 0;
+    }
+
+    .skill-icon i {
+      font-size: 32px;
+      color: var(--primary);
+    }
+
+    .skill-content h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .skill-content p {
+      color: #ccc;
+      line-height: 1.7;
+      margin-bottom: 15px;
+    }
+
+    /* ✅ TAGS AJUSTADAS (padrão clean) */
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-tags span {
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      font-size: 12px;
+      color: var(--primary);
+    }
+
+    /* 🔥 IMAGENS MELHORADAS (mantidas) */
+    .skill-image {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-top: 15px;
+      border: 1px solid rgba(255,255,255,0.2);
+      filter: brightness(1.05) contrast(1.1);
+      transition: 0.3s;
+    }
+
+    .skill-image:hover {
+      filter: brightness(1.15) contrast(1.2);
+      transform: scale(1.02);
+    }
+
+    @media (max-width: 768px) {
+      .skill-card {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .skill-icon {
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">&lt;Raian.<span>SQL</span>/&gt;</div>
+<a href="../index.html" class="back-btn">
+      <i class="fas fa-arrow-left"></i> Voltar
+  </a>
+</header>
+
+<div class="container">
+  <h1 class="page-title">Minhas Habilidades em <span>SQL</span></h1>
+  <p class="subtitle">Gerenciamento e manipulação de bancos de dados</p>
+
+  <div class="skill-card">
+    <div class="skill-icon">
+      <i class="fas fa-database"></i>
+    </div>
+    <div class="skill-content">
+      <h3>Consultas Básicas</h3>
+      <p>Criação de consultas utilizando SELECT, filtros com WHERE e ordenação com ORDER BY.</p>
+      <div class="skill-tags">
+        <span>SELECT</span>
+        <span>WHERE</span>
+        <span>ORDER BY</span>
+      </div>
+      <img src="sql-consultas.jpg" class="skill-image" onerror="this.style.display='none'">
+    </div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-icon">
+      <i class="fas fa-filter"></i>
+    </div>
+    <div class="skill-content">
+      <h3>Filtragem e Agrupamento</h3>
+      <p>Uso de GROUP BY, HAVING e funções agregadas como COUNT, SUM e AVG.</p>
+      <div class="skill-tags">
+        <span>GROUP BY</span>
+        <span>HAVING</span>
+        <span>COUNT</span>
+      </div>
+      <img src="sql-grupo.jpg" class="skill-image" onerror="this.style.display='none'">
+    </div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-icon">
+      <i class="fas fa-project-diagram"></i>
+    </div>
+    <div class="skill-content">
+      <h3>Relacionamentos e JOINs</h3>
+      <p>Criação de consultas com INNER JOIN, LEFT JOIN para integrar múltiplas tabelas.</p>
+      <div class="skill-tags">
+        <span>JOIN</span>
+        <span>INNER JOIN</span>
+        <span>LEFT JOIN</span>
+      </div>
+      <img src="sql-join.jpg" class="skill-image" onerror="this.style.display='none'">
+    </div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-icon">
+      <i class="fas fa-edit"></i>
+    </div>
+    <div class="skill-content">
+      <h3>Manipulação de Dados</h3>
+      <p>Inserção, atualização e remoção de dados utilizando INSERT, UPDATE e DELETE.</p>
+      <div class="skill-tags">
+        <span>INSERT</span>
+        <span>UPDATE</span>
+        <span>DELETE</span>
+      </div>
+      <img src="sql-manipulacao.jpg" class="skill-image" onerror="this.style.display='none'">
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Habilidades em HTML | Raian Oliveira</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    :root {
+      --primary: #ff6b00;
+      --secondary: #ffb347;
+      --dark: #0a0f1c;
+      --card-bg: rgba(20, 20, 40, 0.7);
+      --text: #e0e0e0;
+      --text-muted: #888;
+    }
+
+    body {
+      background: 
+        radial-gradient(ellipse at 20% 0%, rgba(255, 107, 0, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 100%, rgba(255, 179, 71, 0.1) 0%, transparent 50%),
+        linear-gradient(180deg, #0a0f1c 0%, #0d1529 50%, #0a0f1c 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: rgba(10, 15, 28, 0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .logo span {
+      color: var(--secondary);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px -10px rgba(255, 107, 0, 0.4);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    .page-title {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+
+    .page-title span {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  
+  background-clip: text; /* 👈 adiciona isso */
+  -webkit-background-clip: text;
+  
+  -webkit-text-fill-color: transparent;
+}
+
+    .subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 50px;
+      font-size: 18px;
+    }
+
+    .skill-card {
+      display: flex;
+      gap: 30px;
+      padding: 30px;
+      border-radius: 20px;
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 30px;
+      transition: all 0.3s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 107, 0, 0.3);
+      box-shadow: 0 20px 40px -10px rgba(255, 107, 0, 0.15);
+    }
+
+    .skill-icon {
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(255, 107, 0, 0.1), rgba(255, 179, 71, 0.1));
+      flex-shrink: 0;
+    }
+
+    .skill-icon i {
+      font-size: 32px;
+      color: var(--primary);
+    }
+
+    .skill-content h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .skill-content p {
+      color: #aaa;
+      line-height: 1.7;
+      margin-bottom: 15px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-tags span {
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      font-size: 12px;
+      color: var(--primary);
+    }
+
+    @media (max-width: 768px) {
+      .skill-card {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .skill-icon {
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">&lt;Raian.<span>HTML</span>/&gt;</div>
+<a href="../index.html" class="back-btn">
+      <i class="fas fa-arrow-left"></i> Voltar
+  </a>
+</header>
+
+<div class="container">
+  <h1 class="page-title">Minhas Habilidades em <span>HTML</span></h1>
+  <p class="subtitle">Conhecimentos e práticas no desenvolvimento de páginas web</p>
+
+  <div class="skill-card">
+    <div class="skill-icon">
+      <i class="fab fa-html5"></i>
+    </div>
+    <div class="skill-content">
+      <h3>Estrutura de Páginas</h3>
+      <p>Criação de estruturas HTML organizadas utilizando tags semânticas como header, section, article, footer e nav.</p>
+      <div class="skill-tags">
+        <span>header</span>
+        <span>section</span>
+        <span>footer</span>
+        <span>nav</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-icon">
+      <i class="fas fa-code"></i>
+    </div>
+    <div class="skill-content">
+      <h3>Formulários</h3>
+      <p>Desenvolvimento de formulários com inputs, validações básicas e organização de dados para envio.</p>
+      <div class="skill-tags">
+        <span>input</span>
+        <span>form</span>
+        <span>label</span>
+        <span>button</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-icon">
+      <i class="fas fa-link"></i>
+    </div>
+    <div class="skill-content">
+      <h3>Links e Navegação</h3>
+      <p>Utilização de âncoras para navegação entre páginas e dentro da mesma página.</p>
+      <div class="skill-tags">
+        <span>&lt;a&gt;</span>
+        <span>href</span>
+        <span>links internos</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-icon">
+      <i class="fas fa-image"></i>
+    </div>
+    <div class="skill-content">
+      <h3>Imagens e Mídia</h3>
+      <p>Inserção de imagens, vídeos e controle de atributos como alt, width e responsividade.</p>
+      <div class="skill-tags">
+        <span>img</span>
+        <span>video</span>
+        <span>alt</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

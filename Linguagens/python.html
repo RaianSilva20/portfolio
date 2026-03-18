@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Habilidades em Python | Raian Oliveira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    :root {
+      --primary: #00e0ff;
+      --secondary: #a855f7;
+      --dark: #0a0f1c;
+      --card-bg: rgba(20, 20, 40, 0.7);
+      --text: #e0e0e0;
+      --text-muted: #888;
+    }
+
+    body {
+      background: 
+        radial-gradient(ellipse at 20% 0%, rgba(0, 224, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 100%, rgba(168, 85, 247, 0.1) 0%, transparent 50%),
+        linear-gradient(180deg, #0a0f1c 0%, #0d1529 50%, #0a0f1c 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: rgba(10, 15, 28, 0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .logo span {
+      color: var(--secondary);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px -10px rgba(0, 224, 255, 0.4);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    .page-title {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+
+    .page-title span {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 50px;
+      font-size: 18px;
+    }
+
+    .skill-card {
+      display: flex;
+      gap: 30px;
+      padding: 30px;
+      border-radius: 20px;
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 30px;
+      transition: all 0.3s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0, 224, 255, 0.3);
+      box-shadow: 0 20px 40px -10px rgba(0, 224, 255, 0.15);
+    }
+
+    .skill-icon {
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(0, 224, 255, 0.1), rgba(168, 85, 247, 0.1));
+      flex-shrink: 0;
+    }
+
+    .skill-icon i {
+      font-size: 32px;
+      color: var(--primary);
+    }
+
+    .skill-content {
+      flex: 1;
+    }
+
+    .skill-content h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .skill-content p {
+      color: #aaa;
+      line-height: 1.7;
+      margin-bottom: 15px;
+    }
+
+    .skill-image {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-top: 15px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .skill-tags span {
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      font-size: 12px;
+      color: var(--primary);
+    }
+
+    @media (max-width: 768px) {
+      .skill-card {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .skill-icon {
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">&lt;Raian.<span>Profile</span>/&gt;</div>
+<a href="../index.html" class="back-btn">
+      <i class="fas fa-arrow-left"></i> Voltar
+  </a>
+</header>
+
+<div class="container">
+  <h1 class="page-title">Minhas Habilidades em <span>Python</span></h1>
+  <p class="subtitle">Conhecimentos e projetos desenvolvidos em Python</p>
+
+  <div class="skill-card">
+    <div class="skill-icon">
+      <i class="fab fa-python"></i>
+    </div>
+    <div class="skill-content">
+      <h3>Lógica de Programação</h3>
+      <p>Domínio de conceitos fundamentais como variáveis, operadores, estruturas condicionais (if/else), loops (for/while), funções e manipulação de dados.</p>
+      <div class="skill-tags">
+        <span>Variáveis</span>
+        <span>Condicionais</span>
+        <span>Loops</span>
+        <span>Funções</span>
+      </div>
+      <!-- Adicione sua foto aqui -->
+      <img src="python-logica.jpg" alt="Projeto de lógica" class="skill-image" onerror="this.style.display='none'">
+    </div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-icon">
+      <i class="fas fa-database"></i>
+    </div>
+    <div class="skill-content">
+      <h3>Manipulação de Dados</h3>
+      <p>Experiência com bibliotecas como Pandas para análise de dados, manipulação de arquivos CSV, JSON e bancos de dados SQLite.</p>
+      <div class="skill-tags">
+        <span>Pandas</span>
+        <span>CSV</span>
+        <span>JSON</span>
+        <span>SQLite</span>
+      </div>
+      <!-- Adicione sua foto aqui -->
+      <img src="python-dados.jpg" alt="Análise de dados" class="skill-image" onerror="this.style.display='none'">
+    </div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-icon">
+      <i class="fas fa-code"></i>
+    </div>
+    <div class="skill-content">
+      <h3>Desenvolvimento Web com Flask/Django</h3>
+      <p>Criação de APIs e aplicações web utilizando frameworks Python como Flask e Django, com rotas, templates e banco de dados.</p>
+      <div class="skill-tags">
+        <span>Flask</span>
+        <span>Django</span>
+        <span>API REST</span>
+        <span>HTML/CSS</span>
+      </div>
+      <!-- Adicione sua foto aqui -->
+      <img src="python-web.jpg" alt="Projeto web" class="skill-image" onerror="this.style.display='none'">
+    </div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-icon">
+      <i class="fas fa-robot"></i>
+    </div>
+    <div class="skill-content">
+      <h3>Automação e Scripts</h3>
+      <p>Criação de scripts para automatização de tarefas, web scraping com BeautifulSoup e Selenium, e manipulação de arquivos.</p>
+      <div class="skill-tags">
+        <span>BeautifulSoup</span>
+        <span>Selenium</span>
+        <span>Automação</span>
+        <span>Web Scraping</span>
+      </div>
+      <!-- Adicione sua foto aqui -->
+      <img src="python-auto.jpg" alt="Automação" class="skill-image" onerror="this.style.display='none'">
+    </div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-icon">
+      <i class="fas fa-brain"></i>
+    </div>
+    <div class="skill-content">
+      <h3>Introdução a Machine Learning</h3>
+      <p>Conhecimento básico em ciência de dados e machine learning com scikit-learn, incluindo regressão, classificação e análise exploratória.</p>
+      <div class="skill-tags">
+        <span>scikit-learn</span>
+        <span>ML Básico</span>
+        <span>Data Science</span>
+      </div>
+      <!-- Adicione sua foto aqui -->
+      <img src="python-ml.jpg" alt="Machine Learning" class="skill-image" onerror="this.style.display='none'">
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
